@@ -12,7 +12,7 @@ export class TurnstileConfigurationError extends Error {
 
 export async function verifyTurnstileToken(
   token: string,
-  expectedAction: "login" | "register",
+  expectedAction: "login" | "register" | "password-reset",
 ): Promise<boolean> {
   if (process.env.NODE_ENV === "development") return true;
 

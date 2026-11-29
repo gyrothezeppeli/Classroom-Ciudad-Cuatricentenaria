@@ -65,7 +65,7 @@ export function TurnstileCaptcha({
   action,
   onVerify,
 }: {
-  action: "login" | "register";
+  action: "login" | "register" | "password-reset";
   onVerify: (token: string | null) => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);

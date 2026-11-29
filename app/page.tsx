@@ -28,6 +28,9 @@ const AuthPage: React.FC = () => {
   const { data: session, status } = useSession();
   const [userRole, setUserRole] = useState<UserRole>('teacher');
   const [isLogin, setIsLogin] = useState(true);
+  const [mostrarRecuperacion, setMostrarRecuperacion] = useState(false);
+  const [solicitudEnviada, setSolicitudEnviada] = useState(false);
+  const [errorRecuperacion, setErrorRecuperacion] = useState('');
   const [loading, setLoading] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaVersion, setCaptchaVersion] = useState(0);
@@ -219,6 +222,51 @@ const AuthPage: React.FC = () => {
     }
   };
 
+  const handleSolicitarCambio = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorRecuperacion('');
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailActual.trim())) {
+      setErrorRecuperacion('Ingresa un correo electrónico válido.');
+      return;
+    }
+    if (!captchaToken) {
+      setErrorRecuperacion('Completa la verificación de seguridad para continuar.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch('/api/auth/password-reset/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailActual, turnstileToken: captchaToken }),
+      });
+      const result = (await response.json()) as { message?: string; error?: string };
+      if (!response.ok) {
+        setErrorRecuperacion(result.error || 'No se pudo enviar la solicitud.');
+        return;
+      }
+
+      setSolicitudEnviada(true);
+    } catch (error) {
+      console.error('Error solicitando cambio de contraseña:', error);
+      setErrorRecuperacion('No se pudo conectar con el servidor. Intenta nuevamente.');
+    } finally {
+      setLoading(false);
+      setCaptchaToken(null);
+      setCaptchaVersion((version) => version + 1);
+    }
+  };
+
+  const volverAlInicioSesion = () => {
+    setMostrarRecuperacion(false);
+    setSolicitudEnviada(false);
+    setErrorRecuperacion('');
+    setCaptchaToken(null);
+    setCaptchaVersion((version) => version + 1);
+  };
+
   const resetFormData = () => {
     setFormData(AuthForm.createEmptyData());
     setEmailEdited(false);
@@ -251,15 +299,65 @@ const AuthPage: React.FC = () => {
 
             <div className="text-left mb-6">
               <h1 className="text-4xl font-bold text-white mb-2 tracking-tight">
-                {isLogin ? 'Iniciar sesión' : 'Crear cuenta'}
+                {mostrarRecuperacion ? 'Recuperar contraseña' : isLogin ? 'Iniciar sesión' : 'Crear cuenta'}
               </h1>
               <p className="text-white/90 text-sm font-medium">
-                {isLogin
+                {mostrarRecuperacion
+                  ? 'Te enviaremos un enlace para que puedas elegir una contraseña nueva'
+                  : isLogin
                   ? 'Bienvenido de nuevo, ingresa a tu cuenta'
                   : 'Completa tus datos para registrarte'}
               </p>
             </div>
 
+            {mostrarRecuperacion ? (
+              <form onSubmit={handleSolicitarCambio} className="flex flex-col gap-4">
+                {!solicitudEnviada ? (
+                  <>
+                    <div>
+                      <input
+                        type="email"
+                        autoComplete="email"
+                        placeholder="Correo electrónico"
+                        value={emailActual}
+                        onChange={(e) => handleChange('email', e.target.value)}
+                        disabled={loading}
+                        className={inputClass}
+                        required
+                      />
+                    </div>
+                    <TurnstileCaptcha
+                      key={`password-reset-${captchaVersion}`}
+                      action="password-reset"
+                      onVerify={setCaptchaToken}
+                    />
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="w-full h-14 rounded-2xl bg-white/90 font-semibold text-[#1a2e26] disabled:opacity-70"
+                    >
+                      {loading ? 'Enviando...' : 'Enviar enlace'}
+                    </button>
+                  </>
+                ) : (
+                  <p role="status" className="rounded-2xl border border-emerald-300/30 bg-emerald-500/10 p-4 text-sm text-white">
+                    Si el correo está registrado, recibirás un enlace para cambiar tu contraseña. Revisa también la carpeta de spam.
+                  </p>
+                )}
+                {errorRecuperacion && (
+                  <p role="alert" className="text-sm text-red-200">{errorRecuperacion}</p>
+                )}
+                <button
+                  type="button"
+                  onClick={volverAlInicioSesion}
+                  disabled={loading}
+                  className="text-sm font-semibold text-white/90 hover:text-emerald-300"
+                >
+                  Volver a iniciar sesión
+                </button>
+              </form>
+            ) : (
+            <>
             {!isLogin && (
               <div className="relative flex gap-2 mb-6 p-1 rounded-2xl bg-black/25 backdrop-blur-md">
                 <div
@@ -566,6 +664,22 @@ const AuthPage: React.FC = () => {
                 </div>
               )}
 
+              {isLogin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMostrarRecuperacion(true);
+                    setSolicitudEnviada(false);
+                    setErrorRecuperacion('');
+                    setCaptchaToken(null);
+                    setCaptchaVersion((version) => version + 1);
+                  }}
+                  className="self-end text-sm font-semibold text-white/90 underline-offset-2 hover:text-emerald-300 hover:underline"
+                >
+                  ¿Olvidaste tu contraseña?
+                </button>
+              )}
+
               <TurnstileCaptcha
                 key={`${isLogin ? 'login' : 'register'}-${captchaVersion}`}
                 action={isLogin ? 'login' : 'register'}
@@ -616,6 +730,8 @@ const AuthPage: React.FC = () => {
                 </button>
               </p>
             </form>
+            </>
+            )}
           </div>
         </div>
       </main>
