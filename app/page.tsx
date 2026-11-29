@@ -10,6 +10,7 @@ import { AuthForm, type AuthFormData, type AuthFormErrors, type AuthFormField, t
 import { AuthService } from '@/lib/auth/AuthService';
 import { RememberedEmailStore } from '@/lib/auth/RememberedEmailStore';
 import { TurnstileCaptcha } from '@/components/auth/TurnstileCaptcha';
+import { AuthPageShell } from '@/components/auth/AuthPageShell';
 
 import {
   Select,
@@ -281,19 +282,7 @@ const AuthPage: React.FC = () => {
   const roleIndex = userRole === 'teacher' ? 0 : userRole === 'student' ? 1 : 2;
 
   return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center relative p-5"
-      style={{ fontFamily: "'Montserrat', sans-serif" }}
-    >
-      <div className="absolute inset-0 z-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: 'url("/assets/img/pc.jpg")' }}
-        />
-        <div className="absolute inset-0 bg-black/30" />
-      </div>
-
-      <main className="relative z-10 w-full max-w-md">
+    <AuthPageShell>
         <div className="liquid-login-card rounded-[40px] p-8 sm:p-10">
           <div className="liquid-login-content">
 
@@ -664,22 +653,6 @@ const AuthPage: React.FC = () => {
                 </div>
               )}
 
-              {isLogin && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMostrarRecuperacion(true);
-                    setSolicitudEnviada(false);
-                    setErrorRecuperacion('');
-                    setCaptchaToken(null);
-                    setCaptchaVersion((version) => version + 1);
-                  }}
-                  className="self-end text-sm font-semibold text-white/90 underline-offset-2 hover:text-emerald-300 hover:underline"
-                >
-                  ¿Olvidaste tu contraseña?
-                </button>
-              )}
-
               <TurnstileCaptcha
                 key={`${isLogin ? 'login' : 'register'}-${captchaVersion}`}
                 action={isLogin ? 'login' : 'register'}
@@ -729,13 +702,29 @@ const AuthPage: React.FC = () => {
                   {isLogin ? 'Regístrate' : 'Inicia sesión'}
                 </button>
               </p>
+              {isLogin && (
+                <p className="text-center text-sm font-medium">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMostrarRecuperacion(true);
+                      setSolicitudEnviada(false);
+                      setErrorRecuperacion('');
+                      setCaptchaToken(null);
+                      setCaptchaVersion((version) => version + 1);
+                    }}
+                    className="text-white/90 underline-offset-2 hover:text-emerald-300 hover:underline"
+                  >
+                    ¿Olvidaste tu contraseña?
+                  </button>
+                </p>
+              )}
             </form>
             </>
             )}
           </div>
         </div>
-      </main>
-    </div>
+    </AuthPageShell>
   );
 };
 

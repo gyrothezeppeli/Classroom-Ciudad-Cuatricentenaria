@@ -5,6 +5,8 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 
+import { AuthPageShell } from '@/components/auth/AuthPageShell';
+
 type VerificationState = 'checking' | 'sent' | 'verified' | 'invalid' | 'error';
 
 export default function VerifyEmailPage() {
@@ -97,15 +99,15 @@ function VerifyEmailContent() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
-      <section className="liquid-login-card w-full max-w-lg rounded-[40px] p-8 text-center sm:p-10">
+    <AuthPageShell>
+      <section className="liquid-login-card rounded-[40px] p-8 text-white sm:p-10">
         <div className="liquid-login-content">
-          <h1 className="mb-4 text-2xl font-bold">Verificación de correo</h1>
-          <p className="mb-6 text-muted-foreground">{messages[state]}</p>
+          <h1 className="mb-4 text-3xl font-bold">Verificación de correo</h1>
+          <p className="mb-6 text-sm text-white/85">{messages[state]}</p>
 
           {state !== 'verified' && state !== 'checking' && (
             <form onSubmit={handleResend} className="mb-6 space-y-3 text-left">
-              <label htmlFor="verification-email" className="block text-sm text-foreground">
+              <label htmlFor="verification-email" className="block text-sm text-white/90">
                 Correo electrónico
               </label>
               <input
@@ -115,12 +117,12 @@ function VerifyEmailContent() {
                 required
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="w-full rounded-lg border border-border bg-white/5 px-4 py-3 text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
+                className="w-full h-14 rounded-2xl border border-white/30 bg-white/15 px-5 text-white outline-none transition-all placeholder:text-white/75 focus:border-white/60 focus:bg-white/20"
               />
               <button
                 type="submit"
                 disabled={resending}
-                className="w-full rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full h-14 rounded-2xl bg-white/90 font-semibold text-[#1a2e26] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {resending ? 'Enviando...' : 'Reenviar verificación'}
               </button>
@@ -129,19 +131,21 @@ function VerifyEmailContent() {
             </form>
           )}
 
-          <Link href="/" className="text-sm font-semibold text-primary hover:brightness-125">
+          <Link href="/" className="text-sm font-semibold text-white/90 underline-offset-2 hover:text-emerald-300 hover:underline">
             Volver al inicio de sesión
           </Link>
         </div>
       </section>
-    </main>
+    </AuthPageShell>
   );
 }
 
 function VerificationMessage({ message }: { message: string }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
-      <p className="text-muted-foreground">{message}</p>
-    </main>
+    <AuthPageShell>
+      <div className="liquid-login-card rounded-[40px] p-8 text-white sm:p-10">
+        <p>{message}</p>
+      </div>
+    </AuthPageShell>
   );
 }

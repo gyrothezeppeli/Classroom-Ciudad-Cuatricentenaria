@@ -283,9 +283,7 @@ body [style*="Montserrat"] {
   background: rgba(20, 40, 30, 0.72);
   backdrop-filter: blur(30px) saturate(180%);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
     0 40px 100px rgba(0, 0, 0, 0.5),
     0 0 80px rgba(0, 187, 126, 0.08);
   animation: liquidLoginIn 0.9s cubic-bezier(0.22, 1.2, 0.36, 1) forwards;

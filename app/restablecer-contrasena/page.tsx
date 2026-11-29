@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { Suspense, useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { Eye, EyeOff } from 'lucide-react';
+
+import { AuthPageShell } from '@/components/auth/AuthPageShell';
 
 type ResetState = 'form' | 'success' | 'invalid';
 
@@ -20,6 +23,8 @@ function ResetPasswordContent() {
   const token = useSearchParams().get('token');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [state, setState] = useState<ResetState>(token ? 'form' : 'invalid');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -71,73 +76,93 @@ function ResetPasswordContent() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
-      <section className="liquid-login-card w-full max-w-lg rounded-[40px] p-8 text-center sm:p-10">
+    <AuthPageShell>
+      <section className="liquid-login-card rounded-[40px] p-8 text-white sm:p-10">
         <div className="liquid-login-content">
           {state === 'success' ? (
             <>
-              <h1 className="mb-4 text-2xl font-bold">Contraseña cambiada con éxito</h1>
-              <p role="status" className="mb-6 text-muted-foreground">
+              <h1 className="mb-4 text-3xl font-bold">Contraseña cambiada con éxito</h1>
+              <p role="status" className="mb-6 text-sm text-white/85">
                 Tu contraseña fue actualizada. Te llevaremos al inicio de sesión.
               </p>
               <button
                 type="button"
                 onClick={() => router.replace('/')}
-                className="w-full rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground transition hover:brightness-110"
+                className="w-full h-14 rounded-2xl bg-white/90 font-semibold text-[#1a2e26] transition hover:bg-white"
               >
                 Ir al inicio de sesión
               </button>
             </>
           ) : state === 'invalid' ? (
             <>
-              <h1 className="mb-4 text-2xl font-bold">Enlace no válido</h1>
-              <p className="mb-6 text-muted-foreground">
+              <h1 className="mb-4 text-3xl font-bold">Enlace no válido</h1>
+              <p className="mb-6 text-sm text-white/85">
                 El enlace no es válido, ya fue usado o venció. Solicita uno nuevo desde el inicio de sesión.
               </p>
-              <Link href="/" className="font-semibold text-primary hover:brightness-125">
+              <Link href="/" className="font-semibold text-white underline-offset-2 hover:text-emerald-300 hover:underline">
                 Volver al inicio de sesión
               </Link>
             </>
           ) : (
             <>
-              <h1 className="mb-4 text-2xl font-bold">Crear nueva contraseña</h1>
-              <p className="mb-6 text-muted-foreground">
+              <h1 className="mb-4 text-3xl font-bold">Crear nueva contraseña</h1>
+              <p className="mb-6 text-sm text-white/85">
                 Elige una contraseña de al menos 6 caracteres, con letras y números.
               </p>
               <form onSubmit={handleSubmit} className="space-y-4 text-left">
                 <label htmlFor="new-password" className="block text-sm">
                   Nueva contraseña
                 </label>
-                <input
-                  id="new-password"
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={6}
-                  required
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  disabled={loading}
-                  className="w-full rounded-lg border border-border bg-white/5 px-4 py-3 text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
-                />
+                <div className="relative">
+                  <input
+                    id="new-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    minLength={6}
+                    required
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    disabled={loading}
+                    className="w-full h-14 rounded-2xl border border-white/30 bg-white/15 pl-5 pr-14 text-white outline-none transition-all placeholder:text-white/75 focus:border-white/60 focus:bg-white/20"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                    className="absolute right-5 top-1/2 -translate-y-1/2 text-white/75 transition-colors hover:text-white"
+                  >
+                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
+                </div>
                 <label htmlFor="confirm-password" className="block text-sm">
                   Confirmar contraseña
                 </label>
-                <input
-                  id="confirm-password"
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={6}
-                  required
-                  value={confirmPassword}
-                  onChange={(event) => setConfirmPassword(event.target.value)}
-                  disabled={loading}
-                  className="w-full rounded-lg border border-border bg-white/5 px-4 py-3 text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
-                />
-                {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+                <div className="relative">
+                  <input
+                    id="confirm-password"
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    minLength={6}
+                    required
+                    value={confirmPassword}
+                    onChange={(event) => setConfirmPassword(event.target.value)}
+                    disabled={loading}
+                    className="w-full h-14 rounded-2xl border border-white/30 bg-white/15 pl-5 pr-14 text-white outline-none transition-all placeholder:text-white/75 focus:border-white/60 focus:bg-white/20"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword((visible) => !visible)}
+                    aria-label={showConfirmPassword ? 'Ocultar confirmación de contraseña' : 'Mostrar confirmación de contraseña'}
+                    className="absolute right-5 top-1/2 -translate-y-1/2 text-white/75 transition-colors hover:text-white"
+                  >
+                    {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
+                </div>
+                {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full h-14 rounded-2xl bg-white/90 font-semibold text-[#1a2e26] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? 'Guardando...' : 'Cambiar contraseña'}
                 </button>
@@ -146,14 +171,16 @@ function ResetPasswordContent() {
           )}
         </div>
       </section>
-    </main>
+    </AuthPageShell>
   );
 }
 
 function ResetMessage({ message }: { message: string }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
-      <p className="text-muted-foreground">{message}</p>
-    </main>
+    <AuthPageShell>
+      <div className="liquid-login-card rounded-[40px] p-8 text-white sm:p-10">
+        <p>{message}</p>
+      </div>
+    </AuthPageShell>
   );
 }
