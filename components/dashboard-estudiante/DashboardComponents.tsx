@@ -386,7 +386,7 @@ export const MateriaDetalle: React.FC<{
       >
         <div className="liquid-content h-full flex flex-col overflow-hidden">
           <div
-            className="px-8 py-6 border-b"
+            className="dashboard-materia-modal-header px-8 py-6 border-b"
             style={{
               background: `linear-gradient(135deg, rgba(16,45,34,0.9), ${colorMateria}44)`,
               borderColor: `${colorMateria}44`
@@ -424,7 +424,7 @@ export const MateriaDetalle: React.FC<{
             </div>
           </div>
 
-          <div className="flex gap-1.5 px-5 py-3.5 bg-black/30 border-b border-white/5 flex-wrap">
+          <div className="dashboard-materia-modal-tabs flex gap-1.5 px-5 py-3.5 bg-black/30 border-b border-white/5 flex-wrap">
             {tabs.map((tab) => (
               <Button
                 key={tab.key}
