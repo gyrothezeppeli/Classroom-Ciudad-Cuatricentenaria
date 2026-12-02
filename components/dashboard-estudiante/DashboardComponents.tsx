@@ -178,7 +178,7 @@ export const MateriaGrid: React.FC<{
             <div
               key={materia.id}
               onClick={() => onSelectMateria(materia)}
-              className={`relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] ${
+              className={`dashboard-materia-card relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] ${
                 !conContenido ? 'opacity-70 grayscale-[35%]' : ''
               }`}
               style={{
@@ -188,10 +188,10 @@ export const MateriaGrid: React.FC<{
               }}
             >
               <div
-                className="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-overlay"
+                className="dashboard-materia-image absolute inset-0 bg-cover bg-center opacity-25 mix-blend-overlay"
                 style={{ backgroundImage: 'url("/assets/img/pc2.jpeg")' }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+              <div className="dashboard-materia-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
               <div className="relative z-10 h-full flex flex-col justify-between p-4">
                 <div className="flex justify-end">
@@ -203,10 +203,10 @@ export const MateriaGrid: React.FC<{
                 </div>
 
                 <div>
-                  <h3 className="text-white text-base font-bold leading-tight mb-1 drop-shadow-lg">
+                  <h3 className="dashboard-materia-title text-white text-base font-bold leading-tight mb-1 drop-shadow-lg">
                     {materia.nombre}
                   </h3>
-                  <p className="text-white/70 text-[0.7rem] leading-tight mb-2 line-clamp-2 drop-shadow">
+                  <p className="dashboard-materia-teacher text-white/70 text-[0.7rem] leading-tight mb-2 line-clamp-2 drop-shadow">
                     {materia.profesor || 'Sin profesor asignado'}
                   </p>
 
@@ -236,7 +236,7 @@ export const MateriaGrid: React.FC<{
                       </span>
                     )}
                     {!conContenido && (
-                      <span className="bg-black/40 text-white/80 text-[0.6rem] font-semibold px-1.5 py-0.5 rounded-md">
+                      <span className="dashboard-materia-empty-badge bg-black/40 text-white/80 text-[0.6rem] font-semibold px-1.5 py-0.5 rounded-md">
                         Sin novedades
                       </span>
                     )}
@@ -266,7 +266,7 @@ export const MateriaGrid: React.FC<{
           <div
             key={materia.id}
             onClick={() => onSelectMateria(materia)}
-            className={`relative border border-white/10 rounded-2xl cursor-pointer overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_15px_40px_rgba(0,0,0,0.4)] ${
+            className={`dashboard-materia-card relative border border-white/10 rounded-2xl cursor-pointer overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_15px_40px_rgba(0,0,0,0.4)] ${
               !conContenido ? 'opacity-70 grayscale-[35%]' : ''
             }`}
             style={{
@@ -277,14 +277,14 @@ export const MateriaGrid: React.FC<{
             }}
           >
             <div
-              className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-overlay pointer-events-none"
+              className="dashboard-materia-image absolute inset-0 bg-cover bg-center opacity-20 mix-blend-overlay pointer-events-none"
               style={{ backgroundImage: 'url("/assets/img/pc2.jpeg")' }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10 pointer-events-none" />
+            <div className="dashboard-materia-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10 pointer-events-none" />
 
             <div className="relative z-10 p-5">
-              <h3 className="text-white text-lg font-bold mb-1 drop-shadow-lg">{materia.nombre}</h3>
-              <p className="text-white/70 text-sm mb-3 drop-shadow">
+              <h3 className="dashboard-materia-title text-white text-lg font-bold mb-1 drop-shadow-lg">{materia.nombre}</h3>
+              <p className="dashboard-materia-teacher text-white/70 text-sm mb-3 drop-shadow">
                 {materia.profesor || 'Sin profesor asignado'}
               </p>
 
@@ -316,7 +316,7 @@ export const MateriaGrid: React.FC<{
                   </Badge>
                 )}
                 {!conContenido && (
-                  <Badge className="bg-black/40 backdrop-blur-sm text-white/80 border-white/20">
+                  <Badge className="dashboard-materia-empty-badge bg-black/40 backdrop-blur-sm text-white/80 border-white/20">
                     Sin novedades
                   </Badge>
                 )}

@@ -145,7 +145,7 @@ html[data-theme="light"] {
   --secondary: #f2f4f5;
   --secondary-foreground: #2a3b47;
   --muted: #f2f4f5;
-  --muted-foreground: #697477;
+  --muted-foreground: #4b5960;
   --accent: #eaf8f2;
   --accent-foreground: #2a3b47;
   --border: rgba(160, 167, 172, 0.38);
@@ -278,12 +278,12 @@ html[data-theme="light"] body [class*="text-white"] {
 html[data-theme="light"] body [class*="text-gray-300"],
 html[data-theme="light"] body [class*="text-gray-400"],
 html[data-theme="light"] body [class*="text-gray-500"] {
-  color: #697477 !important;
+  color: #4b5960 !important;
 }
 
 html[data-theme="light"] body [class*="text-emerald-"],
 html[data-theme="light"] body [class*="text-green-"] {
-  color: #008f61 !important;
+  color: #007a52 !important;
 }
 
 html[data-theme="light"] body [style*="color:#ffffff"],
@@ -296,14 +296,14 @@ html[data-theme="light"] body [style*="color: rgb(255, 255, 255)"] {
 
 html[data-theme="light"] body [style*="color:#9ca3af"],
 html[data-theme="light"] body [style*="color: #9ca3af"] {
-  color: #697477 !important;
+  color: #4b5960 !important;
 }
 
 html[data-theme="light"] body [style*="color:#00BB7E"],
 html[data-theme="light"] body [style*="color: #00BB7E"],
 html[data-theme="light"] body [style*="color:rgb(0,187,126)"],
 html[data-theme="light"] body [style*="color: rgb(0, 187, 126)"] {
-  color: #008f61 !important;
+  color: #007a52 !important;
 }
 
 html[data-theme="light"] body [class*="border-white/"] {
@@ -377,7 +377,7 @@ html[data-theme="light"] body [data-slot="select-trigger"] {
 
 html[data-theme="light"] body input:not([type="checkbox"])::placeholder,
 html[data-theme="light"] body textarea::placeholder {
-  color: #697477 !important;
+  color: #4b5960 !important;
   opacity: 1;
 }
 
@@ -419,6 +419,60 @@ html[data-theme="light"] body .glass-action-button {
 
 html[data-theme="light"] body .glass-action-button:hover {
   background: #ffffff;
+}
+
+html[data-theme="light"] body .dashboard-student-primary-action {
+  border: 1px solid rgba(0, 187, 126, 0.4) !important;
+  background: #eaf8f2 !important;
+  color: #007a52 !important;
+  box-shadow: none;
+}
+
+html[data-theme="light"] body .dashboard-student-primary-action:hover {
+  border-color: rgba(0, 187, 126, 0.6) !important;
+  background: #dcf4e8 !important;
+}
+
+html[data-theme="light"] body .dashboard-materia-card {
+  border-color: rgba(160, 167, 172, 0.45) !important;
+  border-top-color: rgba(0, 187, 126, 0.55) !important;
+  background: linear-gradient(145deg, #ffffff, #f1faf6) !important;
+  box-shadow: 0 10px 28px rgba(42, 59, 71, 0.1);
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] body .dashboard-materia-image {
+  opacity: 0.04 !important;
+  mix-blend-mode: normal;
+}
+
+html[data-theme="light"] body .dashboard-materia-overlay {
+  background-image: linear-gradient(
+    to top,
+    rgba(251, 251, 254, 0.28),
+    rgba(251, 251, 254, 0.02)
+  ) !important;
+}
+
+html[data-theme="light"] body .dashboard-materia-title {
+  color: #007a52 !important;
+  text-shadow: none;
+}
+
+html[data-theme="light"] body .dashboard-materia-teacher {
+  color: #4b5960 !important;
+  text-shadow: none;
+}
+
+html[data-theme="light"] body .dashboard-materia-empty-badge {
+  border-color: rgba(160, 167, 172, 0.55) !important;
+  background: rgba(42, 59, 71, 0.06) !important;
+  color: #4b5960 !important;
+}
+
+html[data-theme="light"] body .dashboard-materia-card [class*="bg-[#711e7b]"] {
+  color: #ffffff !important;
 }
 
 html[data-theme="light"] body .liquid-login-card,
@@ -690,11 +744,11 @@ html[data-theme="light"] .liquid-login-card h1[class*="text-white"] {
 }
 
 html[data-theme="light"] .liquid-login-card [class*="text-white"] {
-  color: #697477 !important;
+  color: #4b5960 !important;
 }
 
 html[data-theme="light"] .liquid-login-card [class*="text-emerald-"] {
-  color: #00bb7e !important;
+  color: #007a52 !important;
 }
 
 html[data-theme="light"] .liquid-login-card [class*="text-red-"] {
@@ -709,7 +763,7 @@ html[data-theme="light"] .liquid-login-card input:not([type="checkbox"]) {
 }
 
 html[data-theme="light"] .liquid-login-card input:not([type="checkbox"])::placeholder {
-  color: #697477 !important;
+  color: #4b5960 !important;
   opacity: 1;
 }
 
@@ -738,7 +792,7 @@ html[data-theme="light"] .auth-role-switch button[style*="#0a1f15"] {
 }
 
 html[data-theme="light"] .auth-role-switch button[style*="rgba(255,255,255,0.6)"] {
-  color: #697477 !important;
+  color: #4b5960 !important;
 }
 
 html[data-theme="light"] .liquid-login-card input:checked + span {

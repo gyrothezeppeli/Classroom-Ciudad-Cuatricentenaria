@@ -396,7 +396,7 @@ const AuthPage: React.FC = () => {
                     style={{
                       color: userRole === rol.id
                         ? (lightMode ? '#ffffff' : '#0a1f15')
-                        : (lightMode ? '#697477' : 'rgba(255,255,255,0.6)'),
+                        : (lightMode ? '#4b5960' : 'rgba(255,255,255,0.6)'),
                     }}
                   >
                     <span

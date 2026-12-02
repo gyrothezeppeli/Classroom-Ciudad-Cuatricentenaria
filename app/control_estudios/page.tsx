@@ -1363,7 +1363,7 @@ const GestionInstitutoPage: React.FC = () => {
             <p className="mb-3 hidden px-2 text-[0.7rem] font-extrabold uppercase tracking-widest text-emerald-400 lg:block">
               Secciones
             </p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
               {seccionesVisibles.map((tab) => (
                 <Button
                   type="button"

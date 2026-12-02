@@ -180,7 +180,7 @@ export default function EstudianteDashboard() {
             <div className="flex justify-end">
               <Button
                 onClick={descargarHorarioPDF}
-                className="bg-emerald-500 hover:bg-emerald-600 text-emerald-950 font-bold"
+                className="dashboard-student-primary-action bg-emerald-500 hover:bg-emerald-600 text-emerald-950 font-bold"
               >
                 <FileDown className="w-4 h-4 mr-2" />
                 Descargar mi horario en PDF
@@ -291,7 +291,7 @@ export default function EstudianteDashboard() {
                       size="sm"
                       className={
                         filtroActivo === filtro.id
-                          ? 'bg-emerald-500 hover:bg-emerald-600 text-emerald-950 font-bold rounded-xl'
+                        ? 'dashboard-student-primary-action bg-emerald-500 hover:bg-emerald-600 text-emerald-950 font-bold rounded-xl'
                           : 'border-white/15 text-gray-300 hover:bg-white/10 hover:border-emerald-500/40 rounded-xl backdrop-blur-md'
                       }
                     >
