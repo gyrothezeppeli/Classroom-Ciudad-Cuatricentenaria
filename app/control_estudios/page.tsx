@@ -148,6 +148,7 @@ const MATERIAS_POR_NIVEL: Record<string, string[]> = {
 const GestionInstitutoPage: React.FC = () => {
   const router = useRouter();
   const [tabActiva, setTabActiva] = useState<TabType>('estudiantes');
+  const [mostrarTodasSecciones, setMostrarTodasSecciones] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filtroNivel, setFiltroNivel] = useState<string>('');
   const [filtroGrado, setFiltroGrado] = useState<string>('');
@@ -1314,6 +1315,9 @@ const GestionInstitutoPage: React.FC = () => {
     { key: 'notasDocentes' as const, label: 'Ver Notas de Docentes', icon: <GraduationCap className="w-4 h-4" /> },
     { key: 'actualizar' as const, label: 'Actualizar Datos', icon: <RefreshCw className="w-4 h-4" /> }
   ];
+  const seccionesVisibles = mostrarTodasSecciones
+    ? tabs
+    : [...tabs.slice(0, 4), ...tabs.slice(4).filter((tab) => tab.key === tabActiva)];
 
   return (
     <div
@@ -1359,15 +1363,19 @@ const GestionInstitutoPage: React.FC = () => {
             <p className="mb-3 hidden px-2 text-[0.7rem] font-extrabold uppercase tracking-widest text-emerald-400 lg:block">
               Secciones
             </p>
-            <div className="flex flex-row gap-2 overflow-x-auto lg:flex-col lg:overflow-x-visible">
-              {tabs.map((tab) => (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+              {seccionesVisibles.map((tab) => (
                 <Button
                   type="button"
                   key={tab.key}
-                  onClick={() => { setTabActiva(tab.key); limpiarFiltros(); }}
+                  onClick={() => {
+                    setTabActiva(tab.key);
+                    setMostrarTodasSecciones(true);
+                    limpiarFiltros();
+                  }}
                   variant="ghost"
                   aria-current={tabActiva === tab.key ? 'page' : undefined}
-                  className={`h-auto min-h-12 shrink-0 rounded-2xl border px-4 py-3 text-sm font-bold transition-all whitespace-nowrap flex items-center gap-3 justify-start lg:w-full ${tabActiva === tab.key
+                  className={`h-auto min-h-12 w-full min-w-0 rounded-2xl border px-3 py-3 text-left text-xs font-bold transition-all whitespace-normal flex items-center gap-2 justify-start sm:text-sm ${tabActiva === tab.key
                     ? 'border-emerald-500/80 bg-emerald-500/15 text-emerald-400 shadow-[inset_0_1px_rgba(255,255,255,0.08)] hover:bg-emerald-500/20'
                     : 'border-white/10 bg-black/25 text-white/85 hover:border-white/20 hover:bg-black/40 hover:text-white'
                     }`}
@@ -1377,16 +1385,26 @@ const GestionInstitutoPage: React.FC = () => {
                 </Button>
               ))}
 
-              <div className="hidden lg:block mt-2 border-t border-white/10 pt-3">
+              {tabs.length > 4 && (
                 <Button
                   type="button"
-                  onClick={() => router.push('/dashboard/horarios')}
-                  className="h-auto min-h-12 w-full justify-start gap-3 rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-sm font-bold text-emerald-400 transition-all hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-300"
+                  variant="ghost"
+                  aria-expanded={mostrarTodasSecciones}
+                  onClick={() => setMostrarTodasSecciones((mostrar) => !mostrar)}
+                  className="h-auto min-h-12 w-full min-w-0 justify-center rounded-2xl border border-white/10 bg-black/25 px-3 py-3 text-xs font-bold text-emerald-400 transition-all hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-300 sm:text-sm"
                 >
-                  <CalendarDays className="w-4 h-4" />
-                  Horarios
+                  {mostrarTodasSecciones ? 'Ver menos' : 'Ver más'}
                 </Button>
-              </div>
+              )}
+
+              <Button
+                type="button"
+                onClick={() => router.push('/dashboard/horarios')}
+                className="h-auto min-h-12 w-full min-w-0 justify-start gap-2 rounded-2xl border border-white/10 bg-black/25 px-3 py-3 text-left text-xs font-bold text-emerald-400 transition-all hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-300 sm:text-sm"
+              >
+                <CalendarDays className="w-4 h-4 shrink-0" />
+                Horarios
+              </Button>
             </div>
           </aside>
 
@@ -1478,7 +1496,7 @@ const GestionInstitutoPage: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
                       <Select
                         value={filtroNivel || 'all'}
                         onValueChange={(v) => {
@@ -1600,7 +1618,7 @@ const GestionInstitutoPage: React.FC = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                       <div>
                         <Label className="text-[0.65rem] uppercase text-emerald-400/80 font-bold mb-1.5 block">Nivel</Label>
                         <Select
@@ -2272,7 +2290,7 @@ const GestionInstitutoPage: React.FC = () => {
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                           <div>
                             <Label className="text-[0.65rem] uppercase text-emerald-400/80 font-bold mb-1.5 block">Nivel</Label>
                             <Select value={filtroNivel || 'none'} onValueChange={(v) => {
