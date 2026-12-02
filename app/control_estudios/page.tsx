@@ -1359,7 +1359,7 @@ const GestionInstitutoPage: React.FC = () => {
         <div className="flex flex-col lg:flex-row min-h-[600px]">
 
           {/* Sidebar Vertical */}
-          <aside className="mb-4 h-fit w-full flex-shrink-0 self-start rounded-3xl border border-white/10 bg-white/5 p-3 shadow-[inset_0_1px_rgba(255,255,255,0.06)] backdrop-blur-xl lg:mb-0 lg:w-72">
+          <aside className="mb-4 h-fit w-full flex-shrink-0 self-start lg:mb-0 lg:w-72">
             <p className="mb-3 hidden px-2 text-[0.7rem] font-extrabold uppercase tracking-widest text-emerald-400 lg:block">
               Secciones
             </p>
