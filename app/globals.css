@@ -168,6 +168,11 @@ body [style*="Montserrat"] {
   font-family: var(--font-sans), sans-serif !important;
 }
 
+[data-sileo-viewport][data-theme="dark"] [data-sileo-title],
+[data-sileo-viewport][data-theme="dark"] [data-sileo-description] {
+  color: #fff !important;
+}
+
 [data-slot="card"] {
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-xl);

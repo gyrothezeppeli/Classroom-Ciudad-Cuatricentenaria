@@ -39,7 +39,7 @@ export default function RootLayout({
         <Providers>
           <RegistrarSW />   {/* ✅ NUEVO: registra el Service Worker */}
           {children}
-          <Toaster position="top-right" />
+          <Toaster position="top-right" theme="dark" options={{ fill: '#000000' }} />
         </Providers>
       </body>
     </html>
