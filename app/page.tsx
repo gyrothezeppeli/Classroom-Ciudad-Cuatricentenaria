@@ -5,12 +5,13 @@ import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { sileo } from 'sileo';
-import { User, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { User, Eye, EyeOff, ShieldCheck, Sun, Moon } from 'lucide-react';
 import { AuthForm, type AuthFormData, type AuthFormErrors, type AuthFormField, type UserRole } from '@/lib/auth/AuthForm';
 import { AuthService } from '@/lib/auth/AuthService';
 import { RememberedEmailStore } from '@/lib/auth/RememberedEmailStore';
 import { TurnstileCaptcha } from '@/components/auth/TurnstileCaptcha';
 import { AuthPageShell } from '@/components/auth/AuthPageShell';
+import { useTheme } from './providers';
 
 import {
   Select,
@@ -27,6 +28,7 @@ const rememberedEmailStore = new RememberedEmailStore();
 const AuthPage: React.FC = () => {
   const router = useRouter();
   const { data: session, status } = useSession();
+  const { lightMode, toggleTheme } = useTheme();
   const [userRole, setUserRole] = useState<UserRole>('teacher');
   const [isLogin, setIsLogin] = useState(true);
   const [mostrarRecuperacion, setMostrarRecuperacion] = useState(false);
@@ -282,7 +284,21 @@ const AuthPage: React.FC = () => {
   const roleIndex = userRole === 'teacher' ? 0 : userRole === 'student' ? 1 : 2;
 
   return (
-    <AuthPageShell>
+    <AuthPageShell
+      lightMode={lightMode}
+      themeToggle={
+        <button
+          type="button"
+          className="auth-theme-toggle inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-4 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          aria-label={lightMode ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
+          aria-pressed={lightMode}
+          onClick={toggleTheme}
+        >
+          {lightMode ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          {lightMode ? 'Modo oscuro' : 'Modo claro'}
+        </button>
+      }
+    >
         <div className="liquid-login-card rounded-[40px] p-8 sm:p-10">
           <div className="liquid-login-content">
 
@@ -348,14 +364,18 @@ const AuthPage: React.FC = () => {
             ) : (
             <>
             {!isLogin && (
-              <div className="relative flex gap-2 mb-6 p-1 rounded-2xl bg-black/25 backdrop-blur-md">
+              <div className="auth-role-switch relative flex gap-2 mb-6 p-1 rounded-2xl bg-black/25 backdrop-blur-md">
                 <div
                   className="absolute top-1 bottom-1 rounded-xl transition-all duration-500 pointer-events-none"
                   style={{
                     width: 'calc((100% - 0.5rem - 1rem) / 3)',
                     left: `calc(0.25rem + ${roleIndex} * ((100% - 0.5rem - 1rem) / 3) + ${roleIndex * 0.5}rem)`,
-                    background: 'linear-gradient(135deg, rgba(0, 187, 126, 0.95), rgba(0, 187, 126, 0.75))',
-                    boxShadow: '0 4px 20px rgba(0, 187, 126, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
+                    background: lightMode
+                      ? 'linear-gradient(135deg, #00BB7E, #00d68f)'
+                      : 'linear-gradient(135deg, rgba(0, 187, 126, 0.95), rgba(0, 187, 126, 0.75))',
+                    boxShadow: lightMode
+                      ? '0 4px 20px rgba(0, 187, 126, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25)'
+                      : '0 4px 20px rgba(0, 187, 126, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
                     transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)'
                   }}
                 />
@@ -374,7 +394,9 @@ const AuthPage: React.FC = () => {
                     disabled={loading}
                     className="relative flex-1 py-2 rounded-xl text-[11px] font-semibold transition-colors duration-300 z-10 disabled:cursor-not-allowed"
                     style={{
-                      color: userRole === rol.id ? '#0a1f15' : 'rgba(255,255,255,0.6)',
+                      color: userRole === rol.id
+                        ? (lightMode ? '#ffffff' : '#0a1f15')
+                        : (lightMode ? '#697477' : 'rgba(255,255,255,0.6)'),
                     }}
                   >
                     <span
@@ -664,23 +686,36 @@ const AuthPage: React.FC = () => {
                 disabled={loading}
                 className="mt-3 w-full h-14 rounded-2xl font-semibold text-base text-[#1a2e26] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
                 style={{
-                  background: loading
-                    ? 'rgba(255,255,255,0.5)'
-                    : 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85))',
-                  boxShadow: '0 10px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.8)'
+                  background: lightMode
+                    ? (loading ? 'rgba(0,187,126,0.55)' : 'linear-gradient(135deg, #00BB7E, #00d68f)')
+                    : loading
+                      ? 'rgba(255,255,255,0.5)'
+                      : 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85))',
+                  color: lightMode ? '#ffffff' : '#1a2e26',
+                  boxShadow: lightMode
+                    ? '0 10px 30px rgba(0,187,126,0.24), inset 0 1px 0 rgba(255,255,255,0.25)'
+                    : '0 10px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.8)'
                 }}
                 onMouseEnter={(e) => {
                   if (!loading) {
-                    e.currentTarget.style.background = 'linear-gradient(135deg, #00BB7E, #00d68f)';
-                    e.currentTarget.style.boxShadow = '0 15px 50px rgba(0,187,126,0.5), inset 0 1px 0 rgba(255,255,255,0.6)';
+                    e.currentTarget.style.background = lightMode
+                      ? 'linear-gradient(135deg, #009f6b, #008f61)'
+                      : 'linear-gradient(135deg, #00BB7E, #00d68f)';
+                    e.currentTarget.style.boxShadow = lightMode
+                      ? '0 15px 40px rgba(0,187,126,0.35), inset 0 1px 0 rgba(255,255,255,0.6)'
+                      : '0 15px 50px rgba(0,187,126,0.5), inset 0 1px 0 rgba(255,255,255,0.6)';
                     e.currentTarget.style.color = '#ffffff';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!loading) {
-                    e.currentTarget.style.background = 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85))';
-                    e.currentTarget.style.boxShadow = '0 10px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.8)';
-                    e.currentTarget.style.color = '#1a2e26';
+                    e.currentTarget.style.background = lightMode
+                      ? 'linear-gradient(135deg, #00BB7E, #00d68f)'
+                      : 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85))';
+                    e.currentTarget.style.boxShadow = lightMode
+                      ? '0 10px 30px rgba(0,187,126,0.24), inset 0 1px 0 rgba(255,255,255,0.25)'
+                      : '0 10px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.8)';
+                    e.currentTarget.style.color = lightMode ? '#ffffff' : '#1a2e26';
                   }
                 }}
               >
